@@ -108,7 +108,7 @@ public class MainActivity extends Activity {
                 File f = new File(dir, name);
                 FileOutputStream fo = new FileOutputStream(f);
                 fo.write(data); fo.close();
-                Uri u = FileProvider.getUriForFile(this, getPackageName() + ".files", f);
+                Uri u = FileProvider.getUriForFile(MainActivity.this, getPackageName() + ".files", f);
                 Intent i = new Intent(Intent.ACTION_SEND);
                 i.setType("application/pdf");
                 i.putExtra(Intent.EXTRA_STREAM, u);
